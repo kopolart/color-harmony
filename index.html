@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Color Harmony &amp; Mixer - complementary, analogous, triadic palettes and colour mixing</title>
+<meta name="description" content="Free open-source colour harmony and mixer tool. Generate complementary, analogous, triadic, split-complementary, tetradic and monochromatic schemes, and mix two colours with an exact ratio.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0b0d12">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Color Harmony &amp; Mixer">
+<meta property="og:description" content="Colour-wheel schemes for any colour, plus an exact two-colour mixer. Fully client side.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23ff0000'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%2300ff00' opacity='.8'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%230000ff' opacity='.8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="14" cy="16" r="10" fill="#ff4d4d" opacity=".92"/>
+        <circle cx="26" cy="16" r="10" fill="#4dd47a" opacity=".92"/>
+        <circle cx="20" cy="26" r="10" fill="#4d7dff" opacity=".92"/>
+      </svg>
+      <div class="brand-text">
+        <h1>Color Harmony &amp; Mixer</h1>
+        <p>Colour-wheel schemes and precise two-colour mixing, computed in your browser.</p>
+      </div>
+    </div>
+    <nav class="topbar-actions">
+      <a class="ghost-link" href="https://kopolart.ir/tools" target="_blank" rel="noopener">Built by KopolArt</a>
+      <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle theme">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="base-card">
+      <div class="base-preview" id="basePreview"></div>
+      <div class="base-controls">
+        <label class="picker-wrap" title="Open the colour picker">
+          <input id="picker" type="color" value="#3366ff" aria-label="Base colour">
+          <span class="picker-face"></span>
+        </label>
+        <input id="hexInput" class="hex-input" type="text" value="#3366FF" maxlength="7" autocomplete="off" spellcheck="false" aria-label="Base HEX">
+        <button id="randomBtn" class="btn" type="button">Random</button>
+      </div>
+    </section>
+
+    <section aria-label="Harmony schemes">
+      <div class="section-head">
+        <h2>Harmony schemes</h2>
+        <span class="section-hint">click a swatch to copy its HEX</span>
+      </div>
+      <div class="schemes" id="schemes"></div>
+    </section>
+
+    <section class="mixer" aria-label="Colour mixer">
+      <div class="section-head">
+        <h2>Mixer</h2>
+        <span class="section-hint">linear RGB blend - exact, not perceptual</span>
+      </div>
+      <div class="mixer-grid">
+        <label class="mix-color">
+          <span>Colour A</span>
+          <input id="mixA" type="color" value="#ff6b35">
+        </label>
+        <label class="mix-color">
+          <span>Colour B</span>
+          <input id="mixB" type="color" value="#004e89">
+        </label>
+        <label class="mix-ratio">
+          <span>A weight <output id="ratioOut">50%</output></span>
+          <input id="mixRatio" type="range" min="0" max="100" step="1" value="50">
+        </label>
+        <button id="swapBtn" class="btn" type="button">Swap</button>
+      </div>
+
+      <div class="mix-result">
+        <div class="mix-swatch" id="mixSwatch"></div>
+        <div class="mix-values">
+          <div class="mix-hex" id="mixHex">#804225</div>
+          <div class="mix-sub" id="mixRgb">rgb(128, 66, 37)</div>
+          <div class="mix-sub" id="mixCmyk">cmyk(0%, 48%, 71%, 50%)</div>
+          <button id="copyMixBtn" class="copy-btn" type="button">Copy mix</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>MIT licensed. Part of the <a href="https://kopolart.ir/tools" target="_blank" rel="noopener">KopolArt tools</a> family.</span>
+  </footer>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="js/harmony.js" defer></script>
+</body>
+</html>
